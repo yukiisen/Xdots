@@ -4,20 +4,16 @@ local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
 require("mason").setup();
 
--- mason_lspconfig.setup_handlers({
---     function (server)
---         if server ~= "emmet_ls" and server ~= "lua_ls" and server ~= "rust_analyzer" then
---             if lspconfig[server] ~= nil then
---                 lspconfig[server].setup({
---                     capabilities = capabilities,
---                 });
---             end
---         end
---     end,
--- });
-
 lspconfig.emmet_ls.setup({
     filetypes = { "html", "css", "javascriptreact", "typescriptreact" },
+});
+
+lspconfig.zls.setup({
+    cmd = { "zls" },
+    on_attach = function ()
+        -- this is empty
+    end,
+    capabilities = capabilities
 });
 
 lspconfig.lua_ls.setup({

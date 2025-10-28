@@ -21,15 +21,15 @@ if status is-interactive
     alias openpdf="evince \$(find -maxdepth 4 | rg .pdf | fzf) & disown "
 end
 
-function osu
-    ~/Games/osu.AppImage &
-    sleep 1800 && pkill osu
-end
+# function osu
+#     ~/Games/osu.AppImage &
+#     sleep 1800 && pkill osu
+# end
 
 bass "eval \$(luarocks path --bin)"
 
 alias uwufetch="uwufetch --config ~/.config/uwufetch/config"
-alias anipb="lua ~/.scripts/anime_girls.lua"
+alias aghpb="lua ~/.scripts/anime_girls.lua"
 
 alias rcli="redis-cli"
 alias rtui="redis_tui"
@@ -61,6 +61,10 @@ alias uscroll="adb shell input swipe 300 300 300 900"
 # zoxide init
 zoxide init --cmd cd fish | source 
 
+# current zig version
+set --export PATH ~/Documents/apps/zig-x86_64-linux-0.16.0-dev.230+fb3afc8d3/ $PATH
+set --export PATH ~/.local/bin/ $PATH
+
 # Android Stuff
 set --export ANDROID_HOME $HOME/Android
 set --export PATH $ANDROID_HOME/cmdline-tools/latest/bin $PATH
@@ -76,6 +80,7 @@ set --export PATH $HOME/go/bin $PATH
 # C libs
 set --export PKG_CONFIG_PATH /usr/local/lib/pkgconfig $PKG_CONFIG_PATH
 set --export PKG_CONFIG_PATH /usr/lib/pkgconfig $PKG_CONFIG_PATH
+set --export PKG_CONFIG_PATH /usr/lib $PKG_CONFIG_PATH
 
 # enable this if xterm is not a known terminal type
 # set --export TERM kitty

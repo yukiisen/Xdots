@@ -83,10 +83,11 @@ static const char *dmenucmd[] = {"dmenu_run", "-fn", dmenufont,   "-nb",
                                  normbgcolor, "-nf", selfgcolor,  "-sb",
                                  selbgcolor,  "-sf", normbgcolor, NULL};
 static const char *screenshot[] = {"bash", "-c", ".config/rofi/applets/bin/screenshot.sh", NULL};
-static const char *rofi[] = {"bash", "-c", ".config/rofi/launchers/type-7/launcher.sh", NULL};
+static const char *rofi[] = {"bash", "-c", "rofi -show drun -theme ~/Documents/clones/waydots/rofi/theme.rasi", NULL};
 static const char *powermenu[] = {"bash", "-c", ".config/rofi/powermenu/type-6/powermenu.sh", NULL};
 static const char *applet[] = {"bash", "-c", ".config/rofi/applets/bin/apps.sh", NULL};
 static const char *termcmd[] = {"bash", "-c", "st & wal -R -q", NULL};
+static const char *termcmdtmux[] = {"bash", "-c", "st tmux a & wal -R -q", NULL};
 static const char *walcmd[] = {"bash", "-c","walrs -i ~/Pictures/Backgrounds/ && xdotool key Alt+n", NULL};
 
 #include "movestack.c"
@@ -104,6 +105,7 @@ static const Key keys[] = {
     {WINKEY, XK_q, spawn, {.v = powermenu}},
     {WINKEY, XK_w, spawn, {.v = walcmd}},
     {MODKEY, XK_Return, spawn, {.v = termcmd}},
+    {MODKEY | ShiftMask, XK_Return, spawn, {.v = termcmdtmux}},
     {MODKEY, XK_b, togglebar, {0}},
     {MODKEY, XK_j, focusstack, {.i = +1}},
     {MODKEY, XK_k, focusstack, {.i = -1}},
